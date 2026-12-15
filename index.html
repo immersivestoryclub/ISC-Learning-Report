@@ -139,6 +139,15 @@ html{scroll-behavior:smooth}
 .hero .tiles{margin-top:6px}
 .hero .tile{background:#5a1a3f;border-color:rgba(255,240,230,.18)}
 .hero .tile b{color:#f08a5d}
+.tilebtn{font:inherit;text-align:left;cursor:pointer;color:inherit;width:100%;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:0}
+.tilebtn em{font-style:normal;font-weight:700;color:#f08a5d;margin-left:4px}
+.tilebtn[aria-expanded="true"]{outline:2px solid #f08a5d}
+.tilebtn[aria-expanded="true"] em{font-size:0}.tilebtn[aria-expanded="true"] em:after{content:"\2212";font-size:13px}
+.tilepanel{background:#5a1a3f;border:1px solid rgba(255,240,230,.18);border-radius:12px;padding:16px 18px;color:#f6e3d8}
+.tilepanel h4{margin:0 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#f6e3d8}
+.tilepanel ul{list-style:none;margin:0;padding:0;columns:2 260px;column-gap:28px;font-size:14px}
+.tilepanel li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid rgba(255,240,230,.12);break-inside:avoid}
+.tilepanel li span{color:#f08a5d;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hero .tile span{color:#f6e3d8}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0;color:var(--accent)}
 .band{display:flex;flex-direction:column;gap:16px;scroll-margin-top:64px}
@@ -292,9 +301,10 @@ a.ext{color:inherit;font-weight:600;text-underline-offset:3px}
   <div class="tiles">
     <div class="tile"><b data-stat="total"></b><span>gatherings by Dec 31 (<span data-stat="held"></span> held, <span data-stat="up"></span> confirmed)</span></div>
     <div class="tile"><b data-stat="att"></b><span>attendances logged so far</span></div>
-    <div class="tile"><b data-stat="venues"></b><span>venues, from living rooms to Wales</span></div>
-    <div class="tile"><b data-stat="films"></b><span>films shown</span></div>
+    <button type="button" class="tile tilebtn" data-list="venues" aria-expanded="false" aria-controls="tilePanel"><b data-stat="venues"></b><span>venues, from living rooms to Wales <em>+</em></span></button>
+    <button type="button" class="tile tilebtn" data-list="films" aria-expanded="false" aria-controls="tilePanel"><b data-stat="films"></b><span>films shown <em>+</em></span></button>
   </div>
+  <div id="tilePanel" class="tilepanel" hidden></div>
 </header>
 
 <section id="part1" class="band">
@@ -989,6 +999,28 @@ const DATA = {"events": [{"n": "1", "date": "2025-07-09", "end": null, "venue": 
   const sm=pool(held.filter(e=>e.participants!=null&&e.participants<=8)), bg=pool(held.filter(e=>e.participants>=15));
   ST.small=Math.round(sm.rate*100); ST.big=Math.round(bg.rate*100);
   document.querySelectorAll('[data-stat]').forEach(n=>{const v=ST[n.dataset.stat]; if(v!==undefined) n.textContent=v;});
+
+  /* hero tile dropdowns */
+  (function(){
+    const panel=document.getElementById('tilePanel'); if(!panel) return;
+    const count=(arr)=>{const m=new Map(); arr.forEach(x=>m.set(x,(m.get(x)||0)+1)); return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));};
+    const LISTS={
+      venues:{t:'Venues (gatherings held)', rows:()=>count(held.map(e=>e.venue))},
+      films:{t:'Films shown (screenings)', rows:()=>count(held.flatMap(e=>e.films).filter(isFilm))}
+    };
+    let open=null;
+    document.querySelectorAll('.tilebtn').forEach(b=>b.addEventListener('click',()=>{
+      const k=b.dataset.list;
+      document.querySelectorAll('.tilebtn').forEach(x=>x.setAttribute('aria-expanded','false'));
+      if(open===k){open=null; panel.hidden=true; return;}
+      open=k; b.setAttribute('aria-expanded','true');
+      panel.textContent='';
+      const h4=document.createElement('h4'); h4.textContent=LISTS[k].t; panel.appendChild(h4);
+      const ul=document.createElement('ul');
+      LISTS[k].rows().forEach(([n,c])=>{const li=document.createElement('li'); const s=document.createElement('div'); s.textContent=n; const m=document.createElement('span'); m.textContent=c; li.appendChild(s); li.appendChild(m); ul.appendChild(li);});
+      panel.appendChild(ul); panel.hidden=false;
+    }));
+  })();
 
   document.querySelectorAll('[data-focus]').forEach(b=>b.addEventListener('click',()=>{
     S.places=new Set(b.dataset.place?[b.dataset.place]:[]); S.aud=b.dataset.aud||''; S.film=b.dataset.film||''; S.venue=b.dataset.venue||''; S.size=''; S.sel=null;
