@@ -132,6 +132,11 @@ html{scroll-behavior:smooth}
 .nav .brand{font-family:var(--display);color:var(--accent);margin-right:10px;font-size:16px}
 .nav button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
 .nav button[aria-current="true"]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.tbl-dd>summary{cursor:pointer;list-style:none;display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+.tbl-dd>summary::-webkit-details-marker{display:none}
+.tbl-dd>summary:after{content:"+";font-family:var(--display);font-size:26px;line-height:1;color:var(--coral);flex:none}
+.tbl-dd[open]>summary:after{content:"\2212"}
+.tbl-dd[open]>summary{margin-bottom:12px}
 .hero{background:#48102d;color:#fff0e6;border-radius:18px;padding:clamp(24px,5vw,52px);display:flex;flex-direction:column;gap:18px}
 .hero .eyebrow{color:#f6e3d8}
 .hero h1{color:#f08a5d;font-size:clamp(34px,6vw,64px)}
@@ -557,17 +562,17 @@ a.ext{color:inherit;font-weight:600;text-underline-offset:3px}
   </section>
 
   <section class="card" aria-labelledby="fh">
-    <div class="head-row">
-      <div><h2 id="fh">Films shown</h2><p class="hint">Click a title to open its page. Click anywhere else on a row to filter the map to that film.</p></div>
-    </div>
-    <div class="tbl"><table id="filmTbl"></table></div>
+    <details class="tbl-dd">
+      <summary class="head-row"><div><h2 id="fh">Films shown</h2><p class="hint">Click to open the table. Then click a title to open its page, or anywhere else on a row to filter the map to that film.</p></div></summary>
+      <div class="tbl"><table id="filmTbl"></table></div>
+    </details>
   </section>
 
   <section class="card" aria-labelledby="vh">
-    <div class="head-row">
-      <div><h2 id="vh">Venues</h2><p class="hint">Click a row to filter the map to that venue.</p></div>
-    </div>
-    <div class="tbl"><table id="venTbl"></table></div>
+    <details class="tbl-dd">
+      <summary class="head-row"><div><h2 id="vh">Venues</h2><p class="hint">Click to open the table. Then click a row to filter the map to that venue.</p></div></summary>
+      <div class="tbl"><table id="venTbl"></table></div>
+    </details>
   </section>
 
   <p class="note" id="foot"></p>
