@@ -588,6 +588,68 @@ a.ext{color:inherit;font-weight:600;text-underline-offset:3px}
 </section>
 
 
+<style>
+.fw-spiral{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.fw-step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.fw-step .n{font-family:var(--display);font-size:30px;line-height:1;color:var(--coral)}
+.fw-step b{font-size:15px;color:var(--accent)}
+.fw-step p{margin:0;font-size:14px;color:var(--ink2)}
+.fw-core{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:#48102d;color:#fff0e6;border-radius:999px;padding:12px 18px;font-family:var(--display);font-size:16px}
+.fw-core span+span:before{content:"·";margin-right:8px;opacity:.6}
+.fw-h{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:10px 0 0}
+.fw-chips{display:flex;flex-wrap:wrap;gap:8px}
+.fw-chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px}
+.fw-chip.me{background:var(--coral);border-color:var(--coral);color:#48102d;font-weight:600}
+.fw-chip.dash{border:1.5px dashed var(--r3);background:transparent}
+.fw-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.fw-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.fw-box.dash{border:1.5px dashed var(--r3)}
+.fw-box h4{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.fw-box p{margin:0;font-size:14px;color:var(--ink2)}
+.fw-hub{background:#48102d;color:#fff0e6;border-radius:18px;padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:14px}
+.fw-hub .t{font-family:var(--display);font-size:clamp(20px,2.6vw,26px);line-height:1.15}
+.fw-hub .s{font-size:14px;opacity:.9}
+.fw-hub .fw-chip{background:transparent;color:#fff0e6;border-color:#c77a9c}
+.fw-hub .fw-chip.dash{border:1.5px dashed #f08a5d}
+.fw-key{font-size:14px;color:var(--ink2);display:flex;gap:16px;flex-wrap:wrap}
+.fw-key i{display:inline-block;width:22px;height:12px;border-radius:6px;vertical-align:-1px;margin-right:6px;border:1.5px solid var(--ink2)}
+.fw-key i.d{border-style:dashed;border-color:var(--r3)}
+</style>
+<section id="frameworks" class="band">
+  <div class="sec-head"><p class="eyebrow">How we think about it</p><h2 class="big">Weaving it together: the frameworks that inspire the work</h2>
+  <p class="lede">Cultural organizing sits where arts, culture and activism meet. A cultural organizer works with others &ldquo;to build and nurture creative communities, and strive for social transformation through artistic and cultural practices&rdquo; (Eve E. Wing).</p></div>
+  <p class="fw-h">The spiral: the Work That Reconnects</p>
+  <div class="fw-spiral"><div class="fw-step"><span class="n">1</span><b>Coming from gratitude</b><p>We start by arriving, with a seat, a name and a welcome.</p></div><div class="fw-step"><span class="n">2</span><b>Honoring our pain for the world</b><p>The piece asks us to hold hard subject matter together.</p></div><div class="fw-step"><span class="n">3</span><b>Seeing with new eyes</b><p>In the conversation after, what we saw changes.</p></div><div class="fw-step"><span class="n">4</span><b>Going forth</b><p>People carry it back into their communities. Localized, different with each film. Overarching: models and examples of care.</p></div></div>
+  <div class="fw-core"><span>Equity</span><span>Liberation</span><span>Justice</span><span>Solidarity</span></div>
+  <p class="fw-h">Who is in the circle: the Social Change Ecosystem Map</p>
+  <div class="fw-chips"><span class="fw-chip me">Storytellers</span><span class="fw-chip me">Guides</span><span class="fw-chip me">Weavers</span><span class="fw-chip ">Healers</span><span class="fw-chip ">Caregivers</span><span class="fw-chip ">Experimenters</span><span class="fw-chip ">Visionaries</span><span class="fw-chip ">Builders</span><span class="fw-chip ">Frontline responders</span><span class="fw-chip ">Disrupters</span></div>
+  <p class="sp" style="margin:0">Many roles, none alone. Immersive Story Club mostly plays stewards for storytellers, guides and weavers.</p>
+  <p class="fw-h">What it can change</p>
+  <div class="fw-two">
+    <div class="fw-box"><h4>Direct impacts: individuals</h4><div class="fw-chips"><span class="fw-chip">Changing minds</span><span class="fw-chip">Changing behaviors</span></div></div>
+    <div class="fw-box"><h4>Cumulative impacts: groups, systems and conditions</h4><div class="fw-chips"><span class="fw-chip">Building communities</span><span class="fw-chip">Changing structures</span><span class="fw-chip">Driving innovation</span></div></div>
+  </div>
+  <p class="src">Sources: Social Change Ecosystem Map, Deepa Iyer / Building Movement Project. The Work That Reconnects, Joanna Macy. Cultural organizing, artsanddemocracy.org; Eve E. Wing. Media Measurement Framework, Learning for Action (2013). The Impact Field Guide, Doc Society.</p>
+</section>
+
+<section id="falls" class="band">
+  <div class="sec-head"><p class="eyebrow">How we think about it</p><h2 class="big">Where immersive stories fall</h2></div>
+  <p class="fw-key"><span><i></i>Solid: exists today</span><span><i class="d"></i>Dashed: thin or missing</span></p>
+  <div class="fw-two">
+    <div class="fw-box"><h4>Specialized projects</h4><p>Big teams and orchestrated funding. Residencies, university programs and festivals already support these.</p></div>
+    <div class="fw-box dash"><h4>Community making</h4><p>People learning to make their own stories. Real, and thinly supported.</p></div>
+  </div>
+  <div class="fw-hub">
+    <div><div class="t">Distribution</div><div class="s">Getting stories to where people are</div></div>
+    <div class="fw-chips"><span class="fw-chip ">Format</span><span class="fw-chip ">Facilitation</span><span class="fw-chip ">Club</span><span class="fw-chip dash">Training</span><span class="fw-chip ">Curation</span><span class="fw-chip dash">Place</span><span class="fw-chip ">Equipment</span><span class="fw-chip ">Partnerships</span><span class="fw-chip dash">Paid people</span></div>
+    <div class="s">Creative community: where it gathers</div>
+  </div>
+  <div class="fw-two">
+    <div class="fw-box"><h4>The loop back to making</h4><p>Several partners asked how to build their own stories. Ideas about &ldquo;immersive commons&rdquo; are coming out of Texas Immersive Institute and Immersive X.</p></div>
+    <div class="fw-box"><h4>What is at stake</h4><p><b>Polycrisis.</b> Every field has a role to play. With XR, there are ways that the stories and people gathering around them can be strategically in response to harm or lack.</p></div>
+  </div>
+</section>
+
 <section id="part3" class="band">
   <div class="sec-head"><p class="eyebrow">Part 3</p><h2 class="big">What remains open</h2></div>
   <div class="dark-card" style="background:#f08a5d;color:#48102d">
@@ -607,7 +669,7 @@ a.ext{color:inherit;font-weight:600;text-underline-offset:3px}
     <p class="sp" style="margin:-4px 0 14px;font-size:15px;opacity:.9">We are actively seeking critical feedback from field experts and compiling that as we continue with some bridge programming, while we try to find the next footing to continue this work.</p>
     <p class="big-q">How do we train facilitators so the practice spreads?</p>
     <p class="big-q">What are Agog&rsquo;s goals, and did this help lay a foundation for distribution?</p>
-    <p class="sp" style="margin:-4px 0 0;font-size:15px;opacity:.9">We think so, but not at a loud and fast pace. We are working to build sustainable frameworks for sharing. Two slides show our thinking: <a class="ext" href="https://docs.google.com/presentation/d/1TMZ2ZG_N-gTlYF0w1ZgC3PJT1tqrG3lXOwFh5H97qNw/edit?slide=id.wvw_pg" target="_blank" rel="noopener" style="color:#f08a5d">the frameworks that inspire the work ↗</a> and <a class="ext" href="https://docs.google.com/presentation/d/1TMZ2ZG_N-gTlYF0w1ZgC3PJT1tqrG3lXOwFh5H97qNw/edit?slide=id.eco2_prop" target="_blank" rel="noopener" style="color:#f08a5d">where immersive stories fall ↗</a>.</p>
+    <p class="sp" style="margin:-4px 0 0;font-size:15px;opacity:.9">We think so, but not at a loud and fast pace. We are working to build sustainable frameworks for sharing. Below, see <a class="ext" href="#frameworks" style="color:#f08a5d">the frameworks that inspire the work</a> and <a class="ext" href="#falls" style="color:#f08a5d">where immersive stories fall</a>.</p>
   </div>
 </section>
 
