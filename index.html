@@ -336,7 +336,7 @@ a.ext{color:inherit;font-weight:600;text-underline-offset:3px}
       <p class="ans">The conversation, the welcome and making something together.</p>
       <ul>
         <li>Overall, <b data-stat="allRetN"></b> of <b data-stat="allPeople"></b> people in counted gatherings were returning (<b data-stat="allRet"></b>%).</li>
-        <li>Rooms of 8 or fewer: <b data-stat="small"></b>% returned. Rooms of 15 or more: <b data-stat="big"></b>%.</li>
+        <li>Rooms of 8 or fewer: <b data-stat="small"></b>% returned. Rooms of 15 or more: <b data-stat="big"></b>%. These are the rooms we happened to have, not a cap we set.</li>
         <li>Making with hands moves a room from spectatorship toward a club.</li>
       </ul>
       <div class="acts"><button class="go" type="button" data-focus data-color="rate" data-rows="venue">Return rate by venue</button><button class="go" type="button" data-scroll="voices">Voices</button></div>
@@ -448,7 +448,7 @@ a.ext{color:inherit;font-weight:600;text-underline-offset:3px}
       </ul>
     </article>
     <article class="q">
-      <p class="eyebrow" style="margin:0">What did not work</p><h3>What did not work</h3>
+      <p class="eyebrow" style="margin:0">What did not work</p>
       <p class="ans">Three things I would change.</p>
       <ul>
         <li>Cafes as a venue.</li>
@@ -464,7 +464,7 @@ a.ext{color:inherit;font-weight:600;text-underline-offset:3px}
   <div class="dark-card"><ol style="margin:0;padding-left:22px;display:grid;gap:10px;font-size:17px;line-height:1.35">
     <li>Go where people already are, and where a host wants it. Howard’s and Gray Area worked because someone there wanted it.</li>
     <li>Invite people, and post where your audience already gathers: personal invitations, Discord and Reddit all brought people in.</li>
-    <li>Keep rooms small. Rooms of 8 or fewer saw 26% returning, against 11% in rooms of 15 or more.</li>
+    <li>Small rooms brought more people back, so far: 26% returned in rooms of 8 or fewer, against 11% in rooms of 15 or more. Those are only the rooms we had. I never set a cap, and I want to test communal viewing with 40 to 80 people.</li>
     <li>Build the conversation afterward into the program. It is what people say brings them back.</li>
     <li>Match the film to the room. Light animation travels. Heavier work needs people who have lived it.</li>
     <li>Keep making simple. Easy crafts work. Fiddly ones and cafe settings did not.</li>
@@ -829,7 +829,7 @@ const DATA = {"events": [{"n": "1", "date": "2025-07-09", "end": null, "venue": 
     const ins=$('insights'); ins.textContent='';
     const small=pool(es.filter(e=>e.participants!=null&&e.participants<=8)), big=pool(es.filter(e=>e.participants>=15));
     const add=(txt,sm)=>{const d=el('div',{class:'ins',text:txt}); if(sm)d.appendChild(el('small',{text:sm})); ins.appendChild(d);};
-    if(small.rate!=null&&big.rate!=null) add('Rooms of 8 or fewer: '+pct(small.rate)+' returned. Rooms of 15 or more: '+pct(big.rate)+'.', small.n+' small and '+big.n+' large screenings with counts');
+    if(small.rate!=null&&big.rate!=null) add('Rooms of 8 or fewer: '+pct(small.rate)+' returned. Rooms of 15 or more: '+pct(big.rate)+'.', small.n+' small and '+big.n+' large screenings with counts. These are the rooms we happened to have, not a cap we set.');
     const vg=new Map(); es.forEach(e=>{if(!vg.has(e.venue))vg.set(e.venue,[]);vg.get(e.venue).push(e);});
     const best=[...vg.entries()].map(([k,v])=>({k,p:pool(v)})).filter(x=>x.p.n>=3&&x.p.rate!=null).sort((a,b)=>b.p.rate-a.p.rate)[0];
     if(best) add('Highest return rate with 3 or more counted screenings: '+best.k+' at '+pct(best.p.rate)+'.', best.p.n+' screenings, '+best.p.ret+' of '+best.p.people+' people came back');
