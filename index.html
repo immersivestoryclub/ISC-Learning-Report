@@ -876,6 +876,7 @@ const DATA = {"events": [{"n": "1", "date": "2025-07-09", "end": null, "venue": 
   }
   function hideTip(){$('tip').style.display='none';}
 
+  const PARTNER={'Gladys Library':{t:'Public Art Futures Lab',u:'https://publicartfutureslab.com/'}};
   function drawDetail(){
     const d=$('detail'); d.textContent='';
     const e=S.sel;
@@ -885,6 +886,7 @@ const DATA = {"events": [{"n": "1", "date": "2025-07-09", "end": null, "venue": 
     const dl=el('dl');
     const row=(k,v)=>{dl.appendChild(el('dt',{text:k}));dl.appendChild(el('dd',{text:v}));};
     row('Venue',e.venue); row('Place',e.place||PMAP[e.region].short); row('Audience',e.audience);
+    if(PARTNER[e.venue]){dl.appendChild(el('dt',{text:'Partnership'}));const dd=el('dd');dd.appendChild(document.createTextNode('with '));dd.appendChild(el('a',{href:PARTNER[e.venue].u,target:'_blank',rel:'noopener',text:PARTNER[e.venue].t+' ↗'}));dl.appendChild(dd);}
     if(e.upcoming){row('Status','Confirmed, not yet held');row('Expected',String(e.participants));}else{row('In the room',e.participants==null?'not logged':String(e.participants));
     row('Returning',e.returning==null?'not logged':e.returning+(e.participants?' ('+pct(e.returning/e.participants)+')':''));}
     row('Event no.','#'+e.n+(e.exhibit?' (exhibition run)':''));
@@ -969,7 +971,7 @@ const DATA = {"events": [{"n": "1", "date": "2025-07-09", "end": null, "venue": 
     const tb=el('tbody');
     sorted.forEach(r=>{
       const tr=el('tr',{class:S.venue===r.v?'on':''}); tr.tabIndex=0;
-      tr.appendChild(el('td',{text:r.v}));
+      const nm=el('td',{text:r.v}); if(PARTNER[r.v]){const pd=el('div',{class:'hint'}); pd.appendChild(document.createTextNode('In partnership with ')); const pa=el('a',{href:PARTNER[r.v].u,target:'_blank',rel:'noopener',text:PARTNER[r.v].t+' ↗'}); pa.onclick=ev=>ev.stopPropagation(); pd.appendChild(pa); nm.appendChild(pd);} tr.appendChild(nm);
       const tp=el('td'); const s=el('span',{class:'pill'}); s.style.background='var('+PMAP[r.reg].v+')'; tp.appendChild(s); tp.appendChild(document.createTextNode(PMAP[r.reg].short)); tr.appendChild(tp);
       tr.appendChild(el('td',{class:'num',text:String(r.n)})); tr.appendChild(el('td',{class:'num',text:String(r.att)})); tr.appendChild(el('td',{class:'num',text:r.avg.toFixed(1)})); tr.appendChild(el('td',{class:'num',text:pct(r.rate)})); tr.appendChild(el('td',{text:fmtD(r.first)}));
       const act=()=>{S.venue=S.venue===r.v?'':r.v;render();};
