@@ -1031,7 +1031,7 @@ const DATA = {"events": [{"n": "1", "date": "2025-07-09", "end": null, "venue": 
       panel.textContent='';
       const h4=document.createElement('h4'); h4.textContent=LISTS[k].t; panel.appendChild(h4);
       const ul=document.createElement('ul');
-      LISTS[k].rows().forEach(([n,c])=>{const li=document.createElement('li'); const s=document.createElement('div'); s.textContent=n; const m=document.createElement('span'); m.textContent=c; li.appendChild(s); li.appendChild(m); ul.appendChild(li);});
+      LISTS[k].rows().forEach(([n,c])=>{const li=document.createElement('li'); const s=document.createElement('div'); s.textContent=n; if(k==='venues'&&PARTNER[n]){const sm=document.createElement('small'); sm.style.cssText='display:block;opacity:.9;font-size:12px'; sm.appendChild(document.createTextNode('In partnership with ')); const pa=document.createElement('a'); pa.href=PARTNER[n].u; pa.target='_blank'; pa.rel='noopener'; pa.textContent=PARTNER[n].t+' ↗'; pa.style.color='#f08a5d'; sm.appendChild(pa); s.appendChild(sm);} const m=document.createElement('span'); m.textContent=c; li.appendChild(s); li.appendChild(m); ul.appendChild(li);});
       panel.appendChild(ul); panel.hidden=false;
     }));
   })();
